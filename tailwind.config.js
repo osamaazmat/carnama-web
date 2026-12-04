@@ -21,6 +21,7 @@ module.exports = {
         success: 'var(--success)',
         'success-muted': 'var(--success-muted)',
         warning: 'var(--warning)',
+        accent: 'var(--accent)',
       },
       fontFamily: {
         sans: [

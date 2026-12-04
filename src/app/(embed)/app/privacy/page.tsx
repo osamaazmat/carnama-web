@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import PrivacyPolicyContent from '@/components/PrivacyPolicyContent';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | Carnama',
+export const metadata: Metadata = pageMetadata({
+  title: 'Privacy Policy',
   description:
     'How Carnama collects, uses, shares, and stores information, and how to delete your Carnama account.',
-  robots: { index: false, follow: false },
-  alternates: { canonical: '/privacy' },
-};
+  path: '/privacy',
+  noindex: true,
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -17,8 +18,8 @@ export const viewport: Viewport = {
 
 export default function AppPrivacyPolicyPage() {
   return (
-    <div className="legal-embed min-h-screen">
+    <main className="legal-embed min-h-screen">
       <PrivacyPolicyContent embedded />
-    </div>
+    </main>
   );
 }

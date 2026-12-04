@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Terms & Conditions | Carnama',
+export const metadata: Metadata = pageMetadata({
+  title: 'Terms & Conditions',
   description:
     'Terms and conditions for the Carnama mobile apps, web app, and website.',
-};
+  path: '/terms',
+});
 
 const linkClass = 'legal-link';
 const h2Class = 'legal-h2';
@@ -27,7 +29,7 @@ export default function TermsAndConditionsPage() {
         <h1 className="legal-h1 mb-2 text-4xl font-semibold tracking-tight">
           Terms &amp; Conditions — Carnama
         </h1>
-        <p className="legal-meta mb-10">Effective as of 20 August 2026</p>
+        <p className="legal-meta mb-10">Effective as of 4 December 2026</p>
 
         <div className="legal-doc space-y-8 leading-relaxed">
           <section>
@@ -77,8 +79,10 @@ export default function TermsAndConditionsPage() {
               Carnama is an app for cars and bikes in Pakistan. You may use it
               as a <strong>vehicle owner</strong> and/or as a{' '}
               <strong>workshop</strong>. Owners keep a garage, photos, service
-              history, transfers, and invoices. Workshops look up plates, log or
-              verify work, attach receipts, and issue invoices.
+              history, fuel and cost records, transfers, and invoices, and can
+              find a workshop and request a visit. Workshops look up plates,
+              log or verify work, attach receipts, issue invoices, and respond
+              to visit requests.
             </p>
             <p>
               You must register with email and password and verify your email
@@ -122,7 +126,8 @@ export default function TermsAndConditionsPage() {
             <h2 className={h2Class}>Your content and acceptable use</h2>
             <p className="mb-4">
               You may upload or enter vehicle photos, plates, chassis numbers,
-              service notes, receipts, invoices, workshop profile details, and
+              service notes, fuel fills, visit requests, receipts, invoices,
+              workshop profile details (including hours and a map pin), and
               similar content (“Your Content”). You keep ownership of Your
               Content. You grant the Service Provider a non-exclusive,
               worldwide, royalty-free license to host, store, display, and
