@@ -1,18 +1,22 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import Footer from '@/components/Footer';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata: Metadata = pageMetadata({ path: '/' });
 import {
-  GarageSketch,
-  RecordSketch,
-  WorkshopSearchSketch,
+  HeroCluster,
+  MapSketch,
 } from '@/components/UiSketches';
 
 const ownerBlocks = [
   {
     title: 'Garage',
-    body: 'Add cars and bikes from a catalog. One list, with a type badge.',
+    body: 'Add cars and bikes from a catalog. One list, with a type badge. Photos, plate, and chassis stay on the vehicle.',
   },
   {
     title: 'Records',
-    body: 'Oil, brakes, tyres, and the rest — with mileage, cost, and notes. Self-logged or waiting on a workshop. Verified when the shop confirms.',
+    body: 'Oil, brakes, tyres, and the rest — with mileage, cost, and notes. Self-logged, pending, or verified when the shop confirms.',
   },
   {
     title: 'Transfer',
@@ -24,22 +28,41 @@ const ownerBlocks = [
   },
 ];
 
-const workshopBlocks = [
+const costBlocks = [
   {
-    title: 'Look up a plate',
-    body: 'Search by plate. Log a visit. Attach receipts. Find an invoice later.',
+    title: 'Fuel',
+    body: 'Log petrol, high octane, diesel, or CNG with volume, total, and odometer. The official daily board fills the rate. High octane can still differ by city and station.',
   },
   {
-    title: 'Log work',
-    body: 'Enter country and city on your profile, then log a repair by plate. New plates get a catalog entry. Claimed and unclaimed plates stay distinct.',
+    title: 'This month',
+    body: 'Home shows month-to-date service and fuel spend. Open it for a week, month, year, or a range you choose.',
+  },
+  {
+    title: 'Monthly report',
+    body: 'When the month closes, Carnama sends a report you can export as a PDF.',
+  },
+  {
+    title: 'One feed',
+    body: 'Service and fuel sit in the same records list, so a vehicle’s file and its spend stay together.',
+  },
+];
+
+const workshopBlocks = [
+  {
+    title: 'On the map',
+    body: 'Owners see verified workshops near them. Search by name or service, check hours, call, or get directions.',
+  },
+  {
+    title: 'Book a visit',
+    body: 'Pick an open hour in the next week. The shop accepts, declines, or suggests another time. Hours and the map pin come from the shop profile.',
+  },
+  {
+    title: 'Look up a plate',
+    body: 'Search by plate and log the visit. Attach up to five receipt photos. Find an invoice later by number.',
   },
   {
     title: 'Verify',
-    body: 'When an owner tags your shop, accept to verify or dismiss to leave it as user-logged.',
-  },
-  {
-    title: 'Receipts',
-    body: 'Attach up to three receipt photos when you log work. Look up an invoice by number.',
+    body: 'When an owner tags your shop, accept to verify or dismiss to leave it as self-logged. New plates get a catalog entry.',
   },
 ];
 
@@ -56,6 +79,11 @@ const steps = [
   },
   {
     n: '03',
+    title: 'Spend adds up',
+    body: 'Fuel and service roll into the month. A report is ready when the month closes.',
+  },
+  {
+    n: '04',
     title: 'History follows the vehicle',
     body: 'Service history stays with the vehicle when you transfer ownership.',
   },
@@ -83,22 +111,22 @@ function FeatureGrid({
 export default function Home() {
   return (
     <div className="page-fade">
-      <section className="overflow-hidden">
-        <div className="site-wrap grid items-center gap-16 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
+      <section className="hero">
+        <div className="site-wrap grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-28">
           <div>
             <p className="section-label">Pakistan · cars and bikes</p>
             <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[56px] lg:leading-[1.08]">
               Keep the history with the vehicle.
             </h1>
             <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-text-secondary">
-              Carnama is an app for vehicle owners and workshops in Pakistan.
-              Log work, verify it at a shop, and pass the vehicle on without
-              losing the file.
+              Carnama is the digital vehicle passport for owners and workshops.
+              Log work, verify it at a shop, track fuel and what you spend, and
+              pass the vehicle on without losing the file.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="mailto:support@carnama.app" className="btn-primary">
+              <Link href="/get" className="btn-primary">
                 Get the app
-              </a>
+              </Link>
               <a href="#workshops" className="btn-ghost">
                 For workshops
               </a>
@@ -108,17 +136,14 @@ export default function Home() {
             </p>
           </div>
           <div className="lg:justify-self-end">
-            <GarageSketch />
-            <div className="mx-auto mt-4 max-w-[300px]">
-              <RecordSketch />
-            </div>
+            <HeroCluster />
           </div>
         </div>
       </section>
 
       <section
         id="owners"
-        className="scroll-mt-16 border-t border-border-subtle bg-surface-muted"
+        className="band scroll-mt-16"
       >
         <div className="site-wrap py-20 lg:py-24">
           <div className="max-w-2xl">
@@ -135,27 +160,44 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="costs" className="fade-rule scroll-mt-16">
+        <div className="site-wrap py-20 lg:py-24">
+          <div className="max-w-2xl">
+            <p className="section-label">Fuel and costs</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+              What the vehicle costs, in the same file
+            </h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-text-secondary">
+              Refills use the official daily board. Service and fuel add up on
+              Home, and the closed month becomes a report you can export.
+            </p>
+          </div>
+          <FeatureGrid items={costBlocks} />
+        </div>
+      </section>
+
       <section
         id="workshops"
-        className="scroll-mt-16 border-t border-border-subtle"
+        className="band scroll-mt-16"
       >
         <div className="site-wrap grid items-start gap-12 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-24">
           <div className="lg:sticky lg:top-24">
             <p className="section-label">Workshops</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-              Look up a plate, log the visit
+              Find the shop, then log the visit
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-text-secondary">
-              Search recent vehicles, log repair by plate, and verify work an
-              owner tagged to your shop.
+              Owners find a workshop on the map and request a visit. The shop
+              looks up the plate, logs the work, and confirms jobs tagged to
+              them.
             </p>
             <div className="mt-10 hidden lg:block">
-              <WorkshopSearchSketch />
+              <MapSketch />
             </div>
           </div>
           <div>
             <div className="mb-10 lg:hidden">
-              <WorkshopSearchSketch />
+              <MapSketch />
             </div>
             <FeatureGrid items={workshopBlocks} />
           </div>
@@ -164,19 +206,19 @@ export default function Home() {
 
       <section
         id="how"
-        className="scroll-mt-16 border-t border-border-subtle bg-surface-muted"
+        className="fade-rule scroll-mt-16"
       >
         <div className="site-wrap py-20 lg:py-24">
           <div className="max-w-2xl">
             <p className="section-label">How it fits together</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-              Three steps
+              Four steps
             </h2>
           </div>
-          <ol className="mt-12 grid gap-8 md:grid-cols-3">
+          <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((step) => (
               <li key={step.n}>
-                <p className="text-[13px] font-semibold tracking-wide text-text-muted">
+                <p className="text-[13px] font-semibold tracking-wide text-accent">
                   {step.n}
                 </p>
                 <h3 className="mt-3 text-[18px] font-semibold">{step.title}</h3>
@@ -189,19 +231,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-t border-border-subtle">
+      <section className="band">
         <div className="site-wrap flex flex-col items-start justify-between gap-8 py-16 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-2xl font-semibold tracking-tight">
               Get Carnama
             </h2>
-            <p className="mt-2 text-[15px] text-text-secondary">
+            <p className="mt-2 max-w-md text-[15px] text-text-secondary">
               Available on iOS and Android. For owners and workshops.
             </p>
           </div>
-          <a href="mailto:support@carnama.app" className="btn-primary">
+          <Link href="/get" className="btn-primary">
             Get the app
-          </a>
+          </Link>
         </div>
       </section>
 

@@ -8,7 +8,7 @@ export default function MarketingLayout({
   return (
     <>
       <Header />
-      {children}
+      <main>{children}</main>
     </>
   );
 }

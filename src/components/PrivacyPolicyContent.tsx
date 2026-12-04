@@ -41,7 +41,7 @@ export default function PrivacyPolicyContent({
         <h1 className="legal-h1 mb-2 text-4xl font-semibold tracking-tight">
           Privacy Policy — Carnama
         </h1>
-        <p className="legal-meta mb-10">Last updated: 20 August 2026</p>
+        <p className="legal-meta mb-10">Last updated: 4 December 2026</p>
 
         <div className="legal-doc space-y-8 leading-relaxed">
           <section>
@@ -73,8 +73,9 @@ export default function PrivacyPolicyContent({
             <h2 className={h2Class}>Who the app is for</h2>
             <p>
               Carnama is an app for vehicle owners and workshops in Pakistan
-              (cars and bikes). Keep a garage, log service, and let workshops
-              verify work. It is not directed at children under 18. Accounts
+              (cars and bikes). Keep a garage, log service and fuel, track
+              spend, find a workshop, and let workshops verify work. It is not
+              directed at children under 18. Accounts
               require an email and password. You must verify your email before
               you can use the app.
             </p>
@@ -93,7 +94,8 @@ export default function PrivacyPolicyContent({
               <li>
                 <strong>Workshop account:</strong> contact name, email, password
                 (hashed), phone, business name, country, city, optional
-                address, and services offered.
+                address, services offered, open hours, and an optional map
+                pin for the workshop.
               </li>
               <li>
                 <strong>Vehicles:</strong> vehicle type (car or bike), plate,
@@ -106,6 +108,17 @@ export default function PrivacyPolicyContent({
                 user-logged, pending, verified), receipt photos uploaded by
                 workshops, and invoices created by workshops (invoice number,
                 line items, currency, totals).
+              </li>
+              <li>
+                <strong>Fuel and costs:</strong> refill grade, volume, total,
+                odometer, date, notes, and whether the tank was filled. Service
+                and fuel totals are shown in the app and in a monthly report
+                you can export.
+              </li>
+              <li>
+                <strong>Visit requests:</strong> the workshop, arrival time,
+                vehicle, services, and optional notes. The shop can accept,
+                decline, or suggest another time.
               </li>
               <li>
                 <strong>Transfers:</strong> recipient Carnama email (the
@@ -173,8 +186,9 @@ export default function PrivacyPolicyContent({
                 ).
               </li>
               <li>
-                Provide the garage, service history, workshop lookup, invoices,
-                transfers, retained plates, and notifications.
+                Provide the garage, service history, fuel and cost views,
+                workshop map, visit requests, invoices, transfers, retained
+                plates, and notifications.
               </li>
               <li>
                 Store vehicle photos and workshop receipt images so they can be
@@ -199,15 +213,18 @@ export default function PrivacyPolicyContent({
             <ul className="list-disc pl-6 space-y-2 mb-4">
               <li>
                 <strong>Workshops:</strong> can look up a plate and see vehicle
-                and service information needed to log or verify work. On pending
-                owner-logged work they may see a shortened customer name (first
-                name and last initial), not your email.
+                and service information needed to log or verify work. On a visit
+                request they see the arrival time, vehicle, services, and notes
+                you sent. On pending owner-logged work they may see a shortened
+                customer name (first name and last initial), not your email.
               </li>
               <li>
                 <strong>Vehicle owners:</strong> when signed in, can see a
-                workshop directory (business name, country, city, address) in
-                order to tag service. Service history, invoices, and receipt
-                photos stay with the vehicle/plate, including after a transfer.
+                workshop directory and map (business name, country, city,
+                address, hours, and pin when the shop has set one) in order to
+                tag service or request a visit. Service history, invoices, and
+                receipt photos stay with the vehicle/plate, including after a
+                transfer.
               </li>
               <li>
                 <strong>Transfer counterparties:</strong> the other owner sees

@@ -1,3 +1,19 @@
+export function HeroCluster() {
+  return (
+    <div className="hero-cluster" aria-hidden="true">
+      <div className="hero-cluster-phone">
+        <GarageSketch />
+      </div>
+      <div className="hero-cluster-cost">
+        <CostSketch />
+      </div>
+      <div className="hero-cluster-record">
+        <RecordSketch />
+      </div>
+    </div>
+  );
+}
+
 function ShieldIcon() {
   return (
     <svg
@@ -18,7 +34,7 @@ function ShieldIcon() {
 export function DeviceFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="mx-auto w-full max-w-[300px]">
-      <div className="rounded-[36px] border border-border bg-surface p-3 shadow-[0_24px_60px_rgba(0,0,0,0.08)]">
+      <div className="device-shell rounded-[36px] border border-border bg-surface p-3">
         <div className="mx-auto mb-3 h-1.5 w-20 rounded-full bg-border" />
         <div className="overflow-hidden rounded-[26px] border border-border-subtle bg-background">
           {children}
@@ -84,20 +100,42 @@ export function RecordSketch() {
   );
 }
 
-export function WorkshopSearchSketch() {
+export function CostSketch() {
+  return (
+    <div className="card px-4 py-4" aria-hidden="true">
+      <p className="text-[13px] text-text-muted">This month</p>
+      <p className="mt-1 text-[22px] font-semibold tracking-tight">Rs 18,400</p>
+      <div className="mt-3 flex gap-4 text-[13px] text-text-secondary">
+        <span>Service 12,200</span>
+        <span>Fuel 6,200</span>
+      </div>
+    </div>
+  );
+}
+
+export function MapSketch() {
   return (
     <DeviceFrame>
       <div aria-hidden="true">
         <div className="border-b border-border-subtle px-4 py-3">
-          <p className="text-[13px] text-text-muted">Search plate</p>
-          <p className="mt-1 text-[16px] font-semibold">LEA-2148</p>
+          <p className="text-[13px] text-text-muted">Nearby</p>
+          <p className="mt-1 text-[16px] font-semibold">Workshops</p>
         </div>
-        <div className="flex items-center justify-between px-4 py-4">
+        <div className="space-y-3 px-4 py-4">
           <div>
-            <p className="text-[15px] font-semibold">Honda Civic</p>
-            <p className="mt-1 text-[13px] text-text-muted">2021 · claimed</p>
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-[15px] font-semibold">Al-Noor Autos</p>
+              <span className="text-[13px] text-text-muted">2.4 km</span>
+            </div>
+            <p className="mt-1 text-[13px] text-success">Open · closes 6:00 PM</p>
           </div>
-          <span className="pill pill-pending">Pending</span>
+          <div className="border-t border-border-subtle pt-3">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-[15px] font-semibold">City Bike Works</p>
+              <span className="text-[13px] text-text-muted">5.1 km</span>
+            </div>
+            <p className="mt-1 text-[13px] text-text-muted">Book a visit</p>
+          </div>
         </div>
       </div>
     </DeviceFrame>
