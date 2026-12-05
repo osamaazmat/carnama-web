@@ -80,6 +80,25 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: [shareImage.url],
   },
+  icons: {
+    icon: [
+      {
+        url: '/images/favicon-search.png',
+        type: 'image/png',
+        sizes: '192x192',
+      },
+      {
+        url: '/images/carnama-icon.svg',
+        type: 'image/svg+xml',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/images/carnama-icon-dark.svg',
+        type: 'image/svg+xml',
+        media: '(prefers-color-scheme: dark)',
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
