@@ -1,4 +1,8 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 const links = [
   { href: '/#owners', label: 'Owners' },
@@ -9,10 +13,71 @@ const links = [
 ];
 
 export default function Header() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const startY = window.scrollY;
+    let touchX = 0;
+    let touchY = 0;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    const onResize = () => {
+      if (window.matchMedia('(min-width: 768px)').matches) setOpen(false);
+    };
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 2) setOpen(false);
+    };
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) > 4 || Math.abs(event.deltaX) > 4) setOpen(false);
+    };
+    const onTouchStart = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (!touch) return;
+      touchX = touch.clientX;
+      touchY = touch.clientY;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (!touch) return;
+      const moved = Math.hypot(touch.clientX - touchX, touch.clientY - touchY);
+      if (moved > 10) setOpen(false);
+    };
+
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    window.addEventListener('scroll', onScroll, true);
+    document.addEventListener('scroll', onScroll, true);
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll, true);
+      document.removeEventListener('scroll', onScroll, true);
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+    };
+  }, [open]);
+
+  function close() {
+    setOpen(false);
+  }
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border-subtle bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border-subtle bg-background/95 backdrop-blur-md">
       <div className="site-wrap flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex shrink-0 items-center" aria-label="Carnama home">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center"
+          aria-label="Carnama home"
+          onClick={close}
+        >
           <img
             src="/images/carnama-logo.svg"
             alt="Carnama"
@@ -35,23 +100,66 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <details className="relative md:hidden">
-          <summary className="cursor-pointer list-none text-[14px] font-semibold">
-            Menu
-          </summary>
-          <nav className="absolute right-0 top-10 z-50 flex w-44 flex-col rounded-xl border border-border-subtle bg-surface p-2 shadow-[var(--shadow)]">
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-text md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+          {open ? <CloseIcon /> : <MenuIcon />}
+        </button>
+      </div>
+      {open
+        ? createPortal(
+            <button
+              type="button"
+              className="fixed inset-0 z-40 bg-black/40 md:hidden"
+              aria-label="Close menu"
+              onClick={close}
+            />,
+            document.body
+          )
+        : null}
+      {open ? (
+        <nav
+          id="mobile-nav"
+          className="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-background md:hidden"
+        >
+          <div className="site-wrap flex flex-col pb-5 pt-2">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-lg px-3 py-2 text-[15px] text-text-secondary hover:bg-surface-muted hover:text-text"
+                onClick={close}
+                className="border-b border-border-subtle py-4 text-[17px] font-medium text-text"
               >
                 {link.label}
               </Link>
             ))}
-          </nav>
-        </details>
-      </div>
+            <Link href="/get" onClick={close} className="btn-primary mt-4 w-full">
+              Get the app
+            </Link>
+          </div>
+        </nav>
+      ) : null}
     </header>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
   );
 }
