@@ -34,7 +34,7 @@ const ownerBlocks = [
 const costBlocks = [
   {
     title: 'Fuel',
-    body: 'Log petrol, high octane, diesel, or CNG with volume, total, and odometer. The official daily board fills the rate. High octane can still differ by city and station.',
+    body: 'Log petrol, high octane, diesel, or CNG with volume, total, and odometer. Petrol, diesel, and high octane use the official daily board. High octane can still differ by city and station.',
   },
   {
     title: 'This month',
