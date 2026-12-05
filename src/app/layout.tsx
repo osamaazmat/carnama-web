@@ -18,6 +18,7 @@ const jsonLd = {
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/images/carnama-logo.svg`,
+      image: `${SITE_URL}/images/og.jpg`,
       email: 'support@carnama.app',
       areaServed: {
         '@type': 'Country',
@@ -30,6 +31,7 @@ const jsonLd = {
       url: SITE_URL,
       name: SITE_NAME,
       description: SITE_DESCRIPTION,
+      inLanguage: 'en',
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
     {
@@ -57,8 +59,20 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
     siteName: SITE_NAME,
+    locale: 'en_PK',
     type: 'website',
     images: [shareImage],
   },

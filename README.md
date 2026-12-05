@@ -1,94 +1,28 @@
-# Carnama - Car Management App
+# Carnama marketing site
 
-Carnama is a modern web application designed to help users manage their vehicles efficiently. The platform provides features for tracking maintenance, managing fuel consumption, and organizing vehicle-related documents.
+Public site for [carnama.app](https://carnama.app). The product app and admin panel live in `carnama-web-app`.
 
-## Features
+## Setup
 
-- Vehicle Management
-- Maintenance Tracking
-- Fuel Consumption Monitoring
-- Document Management
-- Service History
-- Cost Tracking
-
-## Tech Stack
-
-- Next.js 14
-- React 18
-- TypeScript
-- Tailwind CSS
-- Vercel (Deployment)
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18.17 or later
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/carnama-web.git
-cd carnama-web
-```
-
-2. Install dependencies:
-```bash
+cp .env.example .env.local
 npm install
-# or
-yarn install
-```
-
-3. Run the development server:
-```bash
 npm run dev
-# or
-yarn dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Deployment
+`API_URL` and `WEBSITE_API_KEY` are read on the server only. The key is sent as `X-Website-Key` and must match that environment’s API. Do not put it in `NEXT_PUBLIC_` or client code. Staging and production use different keys.
 
-This project is configured for easy deployment on Vercel. To deploy:
+| Page | Source |
+|------|--------|
+| `/` and `/posts` | `GET /api/website/posts` |
+| `/posts/[slug]` | `GET /api/website/posts/:slug` |
+| `/posts/[slug]/preview` | `GET /api/website/posts/:slug/preview` |
+| `/fuel-prices` | `GET /api/website/fuel-prices` |
 
-1. Push your code to a Git repository (GitHub, GitLab, or Bitbucket)
-2. Import your repository to Vercel
-3. Vercel will automatically detect Next.js and deploy your application
+Preview pages are `noindex` and are left out of the sitemap. Public post responses may be cached for 60 seconds. Preview is not cached.
 
-## Project Structure
+## Deploy
 
-```
-carnama-web/
-├── public/          # Static files
-├── src/
-│   ├── app/        # Next.js app directory
-│   ├── components/ # React components
-│   └── styles/     # Global styles
-├── .gitignore
-├── next.config.js
-├── package.json
-├── README.md
-├── tailwind.config.js
-└── tsconfig.json
-```
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Contact
-
-Your Name - [@yourtwitter](https://twitter.com/yourtwitter)
-
-Project Link: [https://github.com/yourusername/carnama-web](https://github.com/yourusername/carnama-web) 
+Set `API_URL` and `WEBSITE_API_KEY` on the website host for each environment. The API must have the same `WEBSITE_API_KEY` (at least 16 characters). If it is missing or too short, website routes return `503`.

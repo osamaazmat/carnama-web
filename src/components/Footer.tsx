@@ -27,6 +27,12 @@ export default function Footer() {
           <Link href="/get" className="hover:text-text">
             Get the app
           </Link>
+          <Link href="/posts" className="hover:text-text">
+            Posts
+          </Link>
+          <Link href="/fuel-prices" className="hover:text-text">
+            Fuel prices
+          </Link>
           <Link href="/privacy" className="hover:text-text">
             Privacy
           </Link>

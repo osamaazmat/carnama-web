@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Footer from '@/components/Footer';
 import {
   APP_STORE_URL,
-  IPHONE_BETA_MAILTO,
+  IPHONE_BETA_URL,
   PLAY_STORE_URL,
 } from '@/lib/download';
 import { pageMetadata } from '@/lib/site';
@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/site';
 export const metadata: Metadata = pageMetadata({
   title: 'Get the app',
   description:
-    'Download Carnama for Android on Google Play. iPhone is in App Store review — request the beta while you wait.',
+    'Download Carnama for Android on Google Play. iPhone is in App Store review — join the TestFlight beta while you wait.',
   path: '/get',
 });
 
@@ -79,8 +79,7 @@ export default function GetAppPage() {
               </h2>
               <p className="mt-2 flex-1 text-[15px] leading-relaxed text-text-secondary">
                 The public listing opens when Apple approves it. Until then,
-                ask for the TestFlight beta and we will send an invite to your
-                Apple ID email.
+                join the TestFlight beta with the link below.
               </p>
               {APP_STORE_URL ? (
                 <a
@@ -102,8 +101,14 @@ export default function GetAppPage() {
                     <AppleMark />
                     App Store · in review
                   </button>
-                  <a href={IPHONE_BETA_MAILTO} className="btn-primary w-full">
-                    Request the iPhone beta
+                  <a
+                    href={IPHONE_BETA_URL}
+                    className="btn-primary w-full gap-2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <AppleMark />
+                    Join the iPhone beta
                   </a>
                 </div>
               )}
