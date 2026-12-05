@@ -10,7 +10,7 @@ import { getFuelPrices, type FuelBoard } from '@/lib/website';
 export const revalidate = 60;
 
 const FUEL_DESCRIPTION =
-  'Official petrol, high octane, diesel, and CNG prices in Pakistan, plus the recent trend.';
+  'Official petrol, high octane, and diesel prices in Pakistan, plus the recent trend.';
 
 export async function generateMetadata(): Promise<Metadata> {
   const result = await getFuelPrices(30);
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: 'Pakistan fuel prices',
     description: asOf
-      ? `Official petrol, high octane, diesel, and CNG prices in Pakistan for ${asOf}, plus the recent trend.`
+      ? `Official petrol, high octane, and diesel prices in Pakistan for ${asOf}, plus the recent trend.`
       : FUEL_DESCRIPTION,
     path: '/fuel-prices',
   });

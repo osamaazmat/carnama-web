@@ -5,7 +5,6 @@ const series = [
   { key: 'petrol', label: 'Petrol', color: 'var(--text)' },
   { key: 'highOctane', label: 'High octane', color: 'var(--accent)' },
   { key: 'diesel', label: 'Diesel', color: 'var(--text-muted)' },
-  { key: 'cng', label: 'CNG', color: 'var(--warning)' },
 ] as const;
 
 type SeriesKey = (typeof series)[number]['key'];
@@ -210,8 +209,7 @@ function HistoryTable({
               <th className="py-2 pr-4 font-medium">Date</th>
               <th className="py-2 pr-4 font-medium">Petrol</th>
               <th className="py-2 pr-4 font-medium">High octane</th>
-              <th className="py-2 pr-4 font-medium">Diesel</th>
-              <th className="py-2 font-medium">CNG</th>
+              <th className="py-2 font-medium">Diesel</th>
             </tr>
           </thead>
           <tbody>
@@ -222,8 +220,7 @@ function HistoryTable({
                 </th>
                 <td className="py-2 pr-4">{cell(row.petrol)}</td>
                 <td className="py-2 pr-4">{cell(row.highOctane)}</td>
-                <td className="py-2 pr-4">{cell(row.diesel)}</td>
-                <td className="py-2">{cell(row.cng)}</td>
+                <td className="py-2">{cell(row.diesel)}</td>
               </tr>
             ))}
           </tbody>
@@ -254,9 +251,11 @@ export function FuelBoardView({ board }: { board: FuelBoard }) {
         ) : null}
       </p>
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        {board.prices.map((price) => (
-          <PriceCard key={price.fuelGrade} price={price} asOf={board.asOf} />
-        ))}
+        {board.prices
+          .filter((price) => price.fuelGrade.toUpperCase() !== 'CNG')
+          .map((price) => (
+            <PriceCard key={price.fuelGrade} price={price} asOf={board.asOf} />
+          ))}
       </div>
       <FuelChart history={board.history} currency={board.currency} />
       <HistoryTable history={board.history} currency={board.currency} />
