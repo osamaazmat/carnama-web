@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
-import { pageMetadata } from '@/lib/site';
-
-export const metadata: Metadata = pageMetadata({ path: '/' });
+import { FeaturedPost, PostCard } from '@/components/posts/PostCards';
 import {
   HeroCluster,
   MapSketch,
 } from '@/components/UiSketches';
+import { pageMetadata } from '@/lib/site';
+import { listPosts, splitFeatured } from '@/lib/website';
+
+export const metadata: Metadata = pageMetadata({ path: '/' });
+export const revalidate = 60;
 
 const ownerBlocks = [
   {
@@ -108,7 +111,9 @@ function FeatureGrid({
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const postsResult = await listPosts(4);
+  const posts = postsResult.ok ? splitFeatured(postsResult.data.posts) : null;
   return (
     <div className="page-fade">
       <section className="hero">
@@ -171,6 +176,14 @@ export default function Home() {
               Refills use the official daily board. Service and fuel add up on
               Home, and the closed month becomes a report you can export.
             </p>
+            <p className="mt-4">
+              <Link
+                href="/fuel-prices"
+                className="text-[15px] font-semibold underline underline-offset-4"
+              >
+                Official fuel prices
+              </Link>
+            </p>
           </div>
           <FeatureGrid items={costBlocks} />
         </div>
@@ -230,6 +243,34 @@ export default function Home() {
           </ol>
         </div>
       </section>
+
+      {posts && (posts.featured || posts.rest.length > 0) ? (
+        <section className="fade-rule">
+          <div className="site-wrap py-20 lg:py-24">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="section-label">Posts</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+                  From Carnama
+                </h2>
+              </div>
+              <Link href="/posts" className="text-[15px] font-semibold underline underline-offset-4">
+                All posts
+              </Link>
+            </div>
+            <div className="mt-10 space-y-4">
+              {posts.featured ? <FeaturedPost post={posts.featured} /> : null}
+              {posts.rest.length > 0 ? (
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {posts.rest.map((post) => (
+                    <PostCard key={post.slug} post={post} />
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="band">
         <div className="site-wrap flex flex-col items-start justify-between gap-8 py-16 sm:flex-row sm:items-center">
