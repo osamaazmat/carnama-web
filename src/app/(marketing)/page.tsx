@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { SectionViews } from '@/components/Analytics';
 import Footer from '@/components/Footer';
+import { TrackedAnchor, TrackedLink } from '@/components/TrackedLink';
 import { FeaturedPost, PostCard } from '@/components/posts/PostCards';
 import {
   HeroCluster,
@@ -116,6 +117,7 @@ export default async function Home() {
   const posts = postsResult.ok ? splitFeatured(postsResult.data.posts) : null;
   return (
     <div className="page-fade">
+      <SectionViews />
       <section className="hero">
         <div className="site-wrap grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-28">
           <div>
@@ -129,12 +131,22 @@ export default async function Home() {
               pass the vehicle on without losing the file.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/get" className="btn-primary">
+              <TrackedLink
+                href="/get"
+                className="btn-primary"
+                event="cta_click"
+                params={{ location: 'hero' }}
+              >
                 Get the app
-              </Link>
-              <a href="#workshops" className="btn-ghost">
+              </TrackedLink>
+              <TrackedAnchor
+                href="#workshops"
+                className="btn-ghost"
+                event="nav_click"
+                params={{ location: 'hero', label: 'For workshops', destination: '#workshops' }}
+              >
                 For workshops
-              </a>
+              </TrackedAnchor>
             </div>
             <p className="mt-4 text-[14px] text-text-muted">
               Available on iOS and Android
@@ -177,12 +189,14 @@ export default async function Home() {
               Home, and the closed month becomes a report you can export.
             </p>
             <p className="mt-4">
-              <Link
+              <TrackedLink
                 href="/fuel-prices"
                 className="text-[15px] font-semibold underline underline-offset-4"
+                event="nav_click"
+                params={{ location: 'home', label: 'Official fuel prices', destination: '/fuel-prices' }}
               >
                 Official fuel prices
-              </Link>
+              </TrackedLink>
             </p>
           </div>
           <FeatureGrid items={costBlocks} />
@@ -245,7 +259,7 @@ export default async function Home() {
       </section>
 
       {posts && (posts.featured || posts.rest.length > 0) ? (
-        <section className="fade-rule">
+        <section id="posts" className="fade-rule scroll-mt-16">
           <div className="site-wrap py-20 lg:py-24">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl">
@@ -254,16 +268,23 @@ export default async function Home() {
                   From Carnama
                 </h2>
               </div>
-              <Link href="/posts" className="text-[15px] font-semibold underline underline-offset-4">
+              <TrackedLink
+                href="/posts"
+                className="text-[15px] font-semibold underline underline-offset-4"
+                event="nav_click"
+                params={{ location: 'home', label: 'All posts', destination: '/posts' }}
+              >
                 All posts
-              </Link>
+              </TrackedLink>
             </div>
             <div className="mt-10 space-y-4">
-              {posts.featured ? <FeaturedPost post={posts.featured} /> : null}
+              {posts.featured ? (
+                <FeaturedPost post={posts.featured} placement="home_featured" />
+              ) : null}
               {posts.rest.length > 0 ? (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {posts.rest.map((post) => (
-                    <PostCard key={post.slug} post={post} />
+                    <PostCard key={post.slug} post={post} placement="home_list" />
                   ))}
                 </div>
               ) : null}
@@ -282,9 +303,14 @@ export default async function Home() {
               Available on iOS and Android. For owners and workshops.
             </p>
           </div>
-          <Link href="/get" className="btn-primary">
+          <TrackedLink
+            href="/get"
+            className="btn-primary"
+            event="cta_click"
+            params={{ location: 'home_closing' }}
+          >
             Get the app
-          </Link>
+          </TrackedLink>
         </div>
       </section>
 

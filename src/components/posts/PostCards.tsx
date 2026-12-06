@@ -1,13 +1,23 @@
-import Link from 'next/link';
+import { TrackedLink } from '@/components/TrackedLink';
 import { formatDate } from '@/lib/dates';
 import type { PostSummary } from '@/lib/website';
 
-export function PostCard({ post }: { post: PostSummary }) {
+export type PostPlacement = 'home_featured' | 'home_list' | 'posts_featured' | 'posts_list';
+
+export function PostCard({
+  post,
+  placement,
+}: {
+  post: PostSummary;
+  placement: PostPlacement;
+}) {
   const date = formatDate(post.publishedAt);
   return (
-    <Link
+    <TrackedLink
       href={`/posts/${post.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface"
+      event="post_open"
+      params={{ slug: post.slug.slice(0, 100), placement }}
     >
       {post.featureImage ? (
         <img
@@ -33,16 +43,24 @@ export function PostCard({ post }: { post: PostSummary }) {
           {[date, post.authorName].filter(Boolean).join(' · ')}
         </p>
       </div>
-    </Link>
+    </TrackedLink>
   );
 }
 
-export function FeaturedPost({ post }: { post: PostSummary }) {
+export function FeaturedPost({
+  post,
+  placement,
+}: {
+  post: PostSummary;
+  placement: PostPlacement;
+}) {
   const date = formatDate(post.publishedAt);
   return (
-    <Link
+    <TrackedLink
       href={`/posts/${post.slug}`}
       className="group grid overflow-hidden rounded-2xl border border-border-subtle bg-surface lg:grid-cols-[1.15fr_0.85fr]"
+      event="post_open"
+      params={{ slug: post.slug.slice(0, 100), placement }}
     >
       {post.featureImage ? (
         <img
@@ -69,6 +87,6 @@ export function FeaturedPost({ post }: { post: PostSummary }) {
           {[date, post.authorName].filter(Boolean).join(' · ')}
         </p>
       </div>
-    </Link>
+    </TrackedLink>
   );
 }

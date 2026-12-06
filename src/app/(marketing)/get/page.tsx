@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Footer from '@/components/Footer';
+import { TrackedAnchor } from '@/components/TrackedLink';
 import {
   APP_STORE_URL,
   IPHONE_BETA_URL,
@@ -61,15 +62,17 @@ export default function GetAppPage() {
                 Available now. Install Carnama and sign up as an owner or a
                 workshop.
               </p>
-              <a
+              <TrackedAnchor
                 href={PLAY_STORE_URL}
                 className="btn-primary mt-8 w-full gap-2"
                 target="_blank"
                 rel="noopener noreferrer"
+                event="store_click"
+                params={{ store: 'google_play' }}
               >
                 <PlayMark />
                 Get it on Google Play
-              </a>
+              </TrackedAnchor>
             </article>
 
             <article className="flex flex-col rounded-2xl border border-border-subtle bg-surface p-6">
@@ -82,15 +85,17 @@ export default function GetAppPage() {
                 join the TestFlight beta with the link below.
               </p>
               {APP_STORE_URL ? (
-                <a
+                <TrackedAnchor
                   href={APP_STORE_URL}
                   className="btn-primary mt-8 w-full gap-2"
                   target="_blank"
                   rel="noopener noreferrer"
+                  event="store_click"
+                  params={{ store: 'app_store' }}
                 >
                   <AppleMark />
                   Download on the App Store
-                </a>
+                </TrackedAnchor>
               ) : (
                 <div className="mt-8 space-y-3">
                   <button
@@ -101,15 +106,17 @@ export default function GetAppPage() {
                     <AppleMark />
                     App Store · in review
                   </button>
-                  <a
+                  <TrackedAnchor
                     href={IPHONE_BETA_URL}
                     className="btn-primary w-full gap-2"
                     target="_blank"
                     rel="noopener noreferrer"
+                    event="store_click"
+                    params={{ store: 'testflight' }}
                   >
                     <AppleMark />
                     Join the iPhone beta
-                  </a>
+                  </TrackedAnchor>
                 </div>
               )}
             </article>

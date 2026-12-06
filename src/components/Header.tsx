@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { logAnalyticsEvent } from '@/lib/analytics';
 
 const links = [
   { href: '/#owners', label: 'Owners' },
@@ -76,7 +77,14 @@ export default function Header() {
           href="/"
           className="flex shrink-0 items-center"
           aria-label="Carnama home"
-          onClick={close}
+          onClick={() => {
+            close();
+            void logAnalyticsEvent('nav_click', {
+              location: 'header',
+              label: 'Home',
+              destination: '/',
+            });
+          }}
         >
           <img
             src="/images/carnama-logo.svg"
@@ -95,7 +103,18 @@ export default function Header() {
         </Link>
         <nav className="hidden items-center gap-7 text-[15px] text-text-secondary md:flex">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-text">
+            <Link
+              key={link.href}
+              href={link.href}
+              className="hover:text-text"
+              onClick={() =>
+                void logAnalyticsEvent('nav_click', {
+                  location: 'header',
+                  label: link.label,
+                  destination: link.href,
+                })
+              }
+            >
               {link.label}
             </Link>
           ))}
@@ -132,13 +151,27 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={close}
+                onClick={() => {
+                  close();
+                  void logAnalyticsEvent('nav_click', {
+                    location: 'header_mobile',
+                    label: link.label,
+                    destination: link.href,
+                  });
+                }}
                 className="border-b border-border-subtle py-4 text-[17px] font-medium text-text"
               >
                 {link.label}
               </Link>
             ))}
-            <Link href="/get" onClick={close} className="btn-primary mt-4 w-full">
+            <Link
+              href="/get"
+              onClick={() => {
+                close();
+                void logAnalyticsEvent('cta_click', { location: 'header_mobile' });
+              }}
+              className="btn-primary mt-4 w-full"
+            >
               Get the app
             </Link>
           </div>

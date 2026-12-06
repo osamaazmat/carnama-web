@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
+import { TrackedAnchor } from '@/components/TrackedLink';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
@@ -15,9 +16,14 @@ const h2Class = 'legal-h2';
 
 function SupportEmail() {
   return (
-    <a href="mailto:support@carnama.app" className={linkClass}>
+    <TrackedAnchor
+      href="mailto:support@carnama.app"
+      className={linkClass}
+      event="generate_lead"
+      params={{ location: 'terms' }}
+    >
       support@carnama.app
-    </a>
+    </TrackedAnchor>
   );
 }
 
