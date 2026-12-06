@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { TrackedAnchor, TrackedLink } from '@/components/TrackedLink';
 
 export default function Footer() {
   return (
@@ -12,36 +12,72 @@ export default function Footer() {
           </p>
           <p className="mt-4 text-[14px] text-text-muted">
             Questions:{' '}
-            <a
+            <TrackedAnchor
               href="mailto:support@carnama.app"
               className="text-text-secondary underline-offset-2 hover:underline"
+              event="generate_lead"
+              params={{ location: 'footer' }}
             >
               support@carnama.app
-            </a>
+            </TrackedAnchor>
           </p>
         </div>
         <nav
           aria-label="Footer"
           className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-text-muted"
         >
-          <Link href="/get" className="hover:text-text">
+          <TrackedLink
+            href="/get"
+            className="hover:text-text"
+            event="cta_click"
+            params={{ location: 'footer' }}
+          >
             Get the app
-          </Link>
-          <Link href="/posts" className="hover:text-text">
+          </TrackedLink>
+          <TrackedLink
+            href="/posts"
+            className="hover:text-text"
+            event="nav_click"
+            params={{ location: 'footer', label: 'Posts', destination: '/posts' }}
+          >
             Posts
-          </Link>
-          <Link href="/fuel-prices" className="hover:text-text">
+          </TrackedLink>
+          <TrackedLink
+            href="/fuel-prices"
+            className="hover:text-text"
+            event="nav_click"
+            params={{ location: 'footer', label: 'Fuel prices', destination: '/fuel-prices' }}
+          >
             Fuel prices
-          </Link>
-          <Link href="/privacy" className="hover:text-text">
+          </TrackedLink>
+          <TrackedLink
+            href="/privacy"
+            className="hover:text-text"
+            event="nav_click"
+            params={{ location: 'footer', label: 'Privacy', destination: '/privacy' }}
+          >
             Privacy
-          </Link>
-          <Link href="/terms" className="hover:text-text">
+          </TrackedLink>
+          <TrackedLink
+            href="/terms"
+            className="hover:text-text"
+            event="nav_click"
+            params={{ location: 'footer', label: 'Terms', destination: '/terms' }}
+          >
             Terms
-          </Link>
-          <Link href="/privacy#delete-account" className="hover:text-text">
+          </TrackedLink>
+          <TrackedLink
+            href="/privacy#delete-account"
+            className="hover:text-text"
+            event="nav_click"
+            params={{
+              location: 'footer',
+              label: 'Delete account',
+              destination: '/privacy#delete-account',
+            }}
+          >
             Delete account
-          </Link>
+          </TrackedLink>
         </nav>
       </div>
       <div className="site-wrap border-t border-border-subtle py-6 text-[13px] text-text-muted">

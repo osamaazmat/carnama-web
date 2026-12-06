@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { TrackedLink } from '@/components/TrackedLink';
 import { SITE_URL } from '@/lib/site';
 
 export type Crumb = { label: string; href?: string };
@@ -13,9 +13,14 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
             <li key={`${item.label}-${index}`} className="flex items-center gap-x-2">
               {index > 0 ? <span aria-hidden="true">/</span> : null}
               {item.href && !last ? (
-                <Link href={item.href} className="hover:text-text">
+                <TrackedLink
+                  href={item.href}
+                  className="hover:text-text"
+                  event="nav_click"
+                  params={{ location: 'breadcrumb', label: item.label, destination: item.href }}
+                >
                   {item.label}
-                </Link>
+                </TrackedLink>
               ) : (
                 <span aria-current={last ? 'page' : undefined}>{item.label}</span>
               )}

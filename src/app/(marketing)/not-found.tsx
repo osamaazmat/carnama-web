@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { NotFoundView } from '@/components/Analytics';
 import Footer from '@/components/Footer';
+import { TrackedLink } from '@/components/TrackedLink';
 
 export const metadata: Metadata = {
   title: 'Page not found',
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
+      <NotFoundView />
       <div className="page-fade">
         <section>
           <div className="site-wrap py-20 sm:py-28">
@@ -25,12 +27,22 @@ export default function NotFound() {
               The link may be old, or the post is still a draft.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/" className="btn-primary">
+              <TrackedLink
+                href="/"
+                className="btn-primary"
+                event="nav_click"
+                params={{ location: 'not_found', label: 'Home', destination: '/' }}
+              >
                 Home
-              </Link>
-              <Link href="/posts" className="btn-ghost">
+              </TrackedLink>
+              <TrackedLink
+                href="/posts"
+                className="btn-ghost"
+                event="nav_click"
+                params={{ location: 'not_found', label: 'Posts', destination: '/posts' }}
+              >
                 Posts
-              </Link>
+              </TrackedLink>
             </div>
           </div>
         </section>

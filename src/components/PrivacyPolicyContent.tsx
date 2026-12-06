@@ -1,14 +1,27 @@
 import Link from 'next/link';
+import { TrackedAnchor } from '@/components/TrackedLink';
 
 const linkClass = 'legal-link';
 const h2Class = 'legal-h2';
 const h3Class = 'legal-h3';
 
-function SupportEmail() {
+function SupportEmail({ embedded }: { embedded?: boolean }) {
+  if (embedded) {
+    return (
+      <a href="mailto:support@carnama.app" className={linkClass}>
+        support@carnama.app
+      </a>
+    );
+  }
   return (
-    <a href="mailto:support@carnama.app" className={linkClass}>
+    <TrackedAnchor
+      href="mailto:support@carnama.app"
+      className={linkClass}
+      event="generate_lead"
+      params={{ location: 'privacy' }}
+    >
       support@carnama.app
-    </a>
+    </TrackedAnchor>
   );
 }
 
@@ -47,7 +60,7 @@ export default function PrivacyPolicyContent({
           <section>
             <p className="mb-4">
               Carnama (“we”, “us”, the “Service Provider”) operates this
-              service. Contact: <SupportEmail />.
+              service. Contact: <SupportEmail embedded={embedded} />.
             </p>
             <p className="mb-4">
               This policy describes how we collect, use, share, and store
@@ -369,7 +382,7 @@ export default function PrivacyPolicyContent({
               will not inherit the old invoices or diary.
             </p>
             <p>
-              If you cannot use the app, email <SupportEmail /> from the address
+              If you cannot use the app, email <SupportEmail embedded={embedded} /> from the address
               on your account and ask us to delete it. Uninstalling the app or
               stopping use of the website does not by itself delete data already
               stored on our servers.
@@ -399,7 +412,7 @@ export default function PrivacyPolicyContent({
                 <Link href={deleteHref} className={linkClass}>
                   in-app deletion
                 </Link>{' '}
-                or emailing <SupportEmail />.
+                or emailing <SupportEmail embedded={embedded} />.
               </li>
             </ul>
           </section>
@@ -413,7 +426,7 @@ export default function PrivacyPolicyContent({
               personal information, and the right to non-discrimination for
               exercising these rights. We do not sell personal information and
               we do not share it for cross-context behavioural advertising. To
-              exercise these rights, contact <SupportEmail />.
+              exercise these rights, contact <SupportEmail embedded={embedded} />.
             </p>
           </section>
 
@@ -455,7 +468,7 @@ export default function PrivacyPolicyContent({
               Carnama is not intended for children under 18, or such higher age
               as required where you live. We do not knowingly collect personal
               data from children. If you believe a child has created an account,
-              contact <SupportEmail /> and we will delete it.
+              contact <SupportEmail embedded={embedded} /> and we will delete it.
             </p>
           </section>
 
@@ -474,7 +487,7 @@ export default function PrivacyPolicyContent({
             <p>
               Carnama
               <br />
-              <SupportEmail />
+              <SupportEmail embedded={embedded} />
             </p>
           </section>
         </div>

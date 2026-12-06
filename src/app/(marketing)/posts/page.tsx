@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { breadcrumbJsonLd, Breadcrumbs } from '@/components/Breadcrumbs';
+import { TrackedLink } from '@/components/TrackedLink';
 import Footer from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
 import { FeaturedPost, PostCard } from '@/components/posts/PostCards';
@@ -49,11 +49,13 @@ export default async function PostsPage() {
             </p>
           ) : (
             <div className="mt-12 space-y-8">
-              {split?.featured ? <FeaturedPost post={split.featured} /> : null}
+              {split?.featured ? (
+                <FeaturedPost post={split.featured} placement="posts_featured" />
+              ) : null}
               {split && split.rest.length > 0 ? (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {split.rest.map((post) => (
-                    <PostCard key={post.slug} post={post} />
+                    <PostCard key={post.slug} post={post} placement="posts_list" />
                   ))}
                 </div>
               ) : null}
@@ -61,9 +63,14 @@ export default async function PostsPage() {
           )}
 
           <p className="mt-10 text-[14px] text-text-muted">
-            <Link href="/fuel-prices" className="underline underline-offset-4 hover:text-text">
+            <TrackedLink
+              href="/fuel-prices"
+              className="underline underline-offset-4 hover:text-text"
+              event="nav_click"
+              params={{ location: 'posts', label: 'Official fuel prices', destination: '/fuel-prices' }}
+            >
               Official fuel prices
-            </Link>
+            </TrackedLink>
           </p>
         </div>
       </section>
