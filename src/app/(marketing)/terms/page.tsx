@@ -35,7 +35,7 @@ export default function TermsAndConditionsPage() {
         <h1 className="legal-h1 mb-2 text-4xl font-semibold tracking-tight">
           Terms &amp; Conditions — Carnama
         </h1>
-        <p className="legal-meta mb-10">Effective as of 4 December 2026</p>
+        <p className="legal-meta mb-10">Effective as of 12 December 2026</p>
 
         <div className="legal-doc space-y-8 leading-relaxed">
           <section>
@@ -90,10 +90,17 @@ export default function TermsAndConditionsPage() {
               log or verify work, attach receipts, issue invoices, and respond
               to visit requests.
             </p>
-            <p>
+            <p className="mb-4">
               You must register with email and password and verify your email
               before you can use the app. You are responsible for keeping your
               password confidential and for activity on your account.
+            </p>
+            <p>
+              Both account types are free. An invoice or receipt in the app is
+              a record of a real-world repair — parts and labour the owner paid
+              the workshop — and a visit request only schedules that physical
+              visit. Carnama does not sell those services, and does not collect
+              or process those payments.
             </p>
           </section>
 
@@ -206,13 +213,24 @@ export default function TermsAndConditionsPage() {
 
           <section>
             <h2 className={h2Class}>Fees</h2>
+            <p className="mb-4">
+              Carnama is free. There is no subscription, no paid digital
+              content, and no in-app purchase. Every feature is available to
+              every account at no charge from Carnama. There is no store,
+              checkout, or payment screen in the Application or on our websites,
+              and nothing in the Application is unlocked by a purchase made
+              elsewhere.
+            </p>
+            <p className="mb-4">
+              A workshop account is a free account for one shop, used by the
+              people who work there. It is not sold to a company, a family, or
+              as a seat license.
+            </p>
             <p>
-              Carnama is currently provided without a subscription fee. We may
-              introduce charges later. If we do, we will tell you clearly in the
-              app or by email before you pay. You remain responsible for your
-              own mobile data, roaming, and device costs. The Application needs
-              an internet connection; we are not responsible if it cannot run
-              because you have no network or a depleted battery.
+              You remain responsible for your own mobile data, roaming, and
+              device costs. The Application needs an internet connection; we are
+              not responsible if it cannot run because you have no network or a
+              depleted battery.
             </p>
           </section>
 
@@ -298,10 +316,8 @@ export default function TermsAndConditionsPage() {
               caused by negligence, or fraud.
             </p>
             <p className="mb-4">
-              To the fullest extent permitted by law, our total liability for a
-              claim is limited to the amount you paid us for the Application in
-              the 12 months before the claim, or the minimum required by law,
-              whichever is greater. If you paid nothing, liability is limited to
+              The Application is provided free of charge. To the fullest extent
+              permitted by law, our total liability for a claim is limited to
               the minimum permitted by applicable law.
             </p>
             <p className="mb-4">
